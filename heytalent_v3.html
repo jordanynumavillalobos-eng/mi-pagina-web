@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="HeyTalent — Plataforma que conecta talento joven latinoamericano con oportunidades reales de trabajo y formación.">
+<title>HeyTalent 💜 — Talento joven, oportunidades reales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap&font-display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   VARIABLES & RESET
+   ============================================ */
+:root {
+  --lila: #9B72F8;
+  --morado-principal: #8413c5;
+  --morado-oscuro: #5B21B6;
+  --morado-profundo: #1E1B4B;
+  --azul: #2563EB;
+  --azul-claro: #60A5FA;
+  --verde: #059669;
+  --rojo: #DC2626;
+  --bg-light: #F8F7FF;
+  --bg-card: #FFFFFF;
+  --text-dark: #1a1635;
+  --text-body: #374151;
+  --text-muted: #6B7280;
+  --border-light: #E8E4F3;
+  --gradient: linear-gradient(135deg, var(--azul), var(--morado-principal));
+  --gradient-rev: linear-gradient(135deg, var(--morado-principal), var(--lila));
+  --gradient-mesh:
+    radial-gradient(ellipse at 20% 50%, rgba(124,58,237,.12) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(37,99,235,.10) 0%, transparent 60%),
+    radial-gradient(ellipse at 60% 80%, rgba(155,114,248,.10) 0%, transparent 50%);
+  --shadow-sm: 0 1px 3px rgba(124,58,237,.06);
+  --shadow-md: 0 8px 24px rgba(124,58,237,.10), 0 2px 6px rgba(0,0,0,.04);
+  --shadow-lg: 0 20px 48px rgba(124,58,237,.12), 0 4px 12px rgba(0,0,0,.05);
+  --shadow-glow: 0 0 40px rgba(124,58,237,.25);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg-light);
+  color: var(--text-dark);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .logo { font-family: 'Syne', sans-serif; }
+
+p { color: var(--text-body); }
+
+/* Grain */
+body::before {
+  content: ''; position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 9999; opacity: .35;
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--border-light); }
+::-webkit-scrollbar-thumb { background: linear-gradient(var(--morado-principal), var(--lila)); border-radius: 4px; }
+
+.container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+/* ============================================
+   KEYFRAMES
+   ============================================ */
+@keyframes pulse        { 0%,100%{opacity:1;transform:scale(1)}  50%{opacity:.3;transform:scale(.8)} }
+@keyframes float        { 0%,100%{transform:translateY(0)}        50%{transform:translateY(-12px)} }
+@keyframes floatAlt     { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-8px) rotate(2deg)} }
+@keyframes shimmer      { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+@keyframes orb-drift    { 0%,100%{transform:scale(1) translate(0,0)} 33%{transform:scale(1.08) translate(20px,-15px)} 66%{transform:scale(.95) translate(-10px,20px)} }
+@keyframes reveal-up    { from{opacity:0;transform:translateY(40px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fade-in      { from{opacity:0} to{opacity:1} }
+@keyframes tab-in       { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+@keyframes menu-in      { from{opacity:0;transform:translateY(-16px)} to{opacity:1;transform:translateY(0)} }
+@keyframes marquee      { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+@keyframes count-up     { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+@keyframes shake        { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-4px)} 40%,80%{transform:translateX(4px)} }
+@keyframes progress-in  { from{width:0} to{width:var(--w,0%)} }
+@keyframes spin-slow    { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+
+/* ============================================
+   BADGES
+   ============================================ */
+.badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(124,58,237,.07); border: 1px solid rgba(124,58,237,.18);
+  color: var(--morado-principal); font-size: .7rem; font-weight: 700;
+  letter-spacing: .09em; text-transform: uppercase;
+  padding: 5px 14px; border-radius: 99px; margin-bottom: 18px;
+  backdrop-filter: blur(4px);
+}
+.badge::before { content:'●'; font-size:.45rem; animation:pulse 2s infinite; color:var(--morado-principal); }
+
+.section-title {
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  font-weight: 800; line-height: 1.1; margin-bottom: 16px; color: var(--text-dark);
+  letter-spacing: -.02em;
+}
+.section-title .highlight {
+  background: linear-gradient(135deg, var(--morado-principal), var(--lila), var(--azul));
+  background-size: 200%;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+.section-sub { color: var(--text-muted); font-size: 1.05rem; max-width: 520px; margin-bottom: 48px; line-height: 1.7; }
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: .85rem;
+  padding: 12px 28px; border-radius: 40px; cursor: pointer;
+  transition: all .28s cubic-bezier(.34,1.56,.64,1);
+  text-decoration: none; border: none; position: relative; overflow: hidden;
+}
+.btn::after { content:''; position:absolute; inset:0; border-radius:inherit; background:rgba(255,255,255,.12); opacity:0; transition:opacity .2s; }
+.btn:hover::after { opacity:1; }
+.btn:focus-visible { outline: 2px solid var(--morado-principal); outline-offset: 3px; }
+.btn-primary {
+  background: linear-gradient(135deg, var(--morado-principal), var(--lila));
+  color: white; box-shadow: 0 3px 12px rgba(124,58,237,.28);
+}
+.btn-primary:hover { transform:translateY(-3px) scale(1.02); box-shadow:0 8px 24px rgba(124,58,237,.38); }
+.btn-outline {
+  background: transparent; color: var(--morado-principal);
+  border: 1.5px solid rgba(124,58,237,.35); backdrop-filter: blur(4px);
+}
+.btn-outline:hover { background:rgba(124,58,237,.06); border-color:var(--morado-principal); transform:translateY(-3px); box-shadow:0 4px 16px rgba(124,58,237,.12); }
+
+/* ============================================
+   NAV
+   ============================================ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 14px 0;
+  transition: background .4s, box-shadow .4s, padding .4s;
+  background: rgba(248,247,255,.80);
+  backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 1px solid rgba(124,58,237,.08);
+}
+nav.scrolled { background:rgba(248,247,255,.96); box-shadow:0 2px 20px rgba(124,58,237,.08); padding:10px 0; }
+.nav-inner { display:flex; align-items:center; justify-content:space-between; }
+.logo {
+  font-size: 1.45rem; font-weight: 800;
+  background: linear-gradient(135deg, var(--morado-principal), var(--lila));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  text-decoration: none; letter-spacing: -.02em;
+}
+.nav-links { display:flex; gap:28px; list-style:none; }
+.nav-links a {
+  color: var(--text-muted); text-decoration: none; font-size: .88rem;
+  font-weight: 500; transition: color .2s; position: relative; padding-bottom: 2px;
+}
+.nav-links a::after {
+  content:''; position:absolute; left:0; bottom:-3px; width:0; height:2px;
+  background: linear-gradient(90deg, var(--morado-principal), var(--lila));
+  border-radius: 2px; transition: width .3s cubic-bezier(.34,1.56,.64,1);
+}
+.nav-links a:hover, .nav-links a.active { color: var(--morado-principal); }
+.nav-links a.active::after, .nav-links a:hover::after { width: 100%; }
+.nav-cta { display:flex; gap:12px; align-items:center; }
+.hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:4px; }
+.hamburger span { display:block; width:24px; height:2px; background:var(--text-dark); border-radius:2px; transition:all .3s cubic-bezier(.34,1.56,.64,1); }
+.hamburger.active span:nth-child(1) { transform:rotate(45deg) translate(5px,5px); }
+.hamburger.active span:nth-child(2) { opacity:0; transform:scaleX(0); }
+.hamburger.active span:nth-child(3) { transform:rotate(-45deg) translate(5px,-5px); }
+
+/* Progress bar de scroll */
+#scroll-progress {
+  position: fixed; top: 0; left: 0; height: 3px; z-index: 200;
+  background: linear-gradient(90deg, var(--azul), var(--morado-principal), var(--lila));
+  width: 0%; transition: width .1s linear;
+  border-radius: 0 2px 2px 0;
+}
+
+/* ============================================
+   HERO
+   ============================================ */
+#home {
+  min-height: 100vh; display:flex; align-items:center; padding-top: 90px;
+  position: relative; overflow: hidden; background: var(--bg-light);
+}
+#home::after {
+  content:''; position:absolute; inset:0; background:var(--gradient-mesh);
+  pointer-events:none; animation:orb-drift 12s ease-in-out infinite;
+}
+.hero-grid-pattern {
+  position:absolute; inset:0; pointer-events:none; opacity:.022;
+  background-image: linear-gradient(var(--morado-principal) 1px, transparent 1px), linear-gradient(90deg, var(--morado-principal) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.hero-bg { position:absolute; inset:0; pointer-events:none; }
+.hero-orb { position:absolute; border-radius:50%; filter:blur(80px); opacity:.18; }
+.hero-orb-1 { width:680px; height:680px; top:-180px; right:-120px; background:radial-gradient(circle, var(--morado-principal), var(--azul)); animation:orb-drift 14s ease-in-out infinite alternate; }
+.hero-orb-2 { width:440px; height:440px; bottom:-100px; left:-100px; background:radial-gradient(circle, var(--lila), var(--morado-oscuro)); animation:orb-drift 18s ease-in-out infinite alternate-reverse; }
+
+.hero-grid { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; position:relative; z-index:2; }
+
+.hero-content > * { opacity:0; animation:reveal-up .7s cubic-bezier(.34,1.56,.64,1) forwards; }
+.hero-content > *:nth-child(1){animation-delay:.1s}
+.hero-content > *:nth-child(2){animation-delay:.2s}
+.hero-content > *:nth-child(3){animation-delay:.3s}
+.hero-content > *:nth-child(4){animation-delay:.42s}
+.hero-content > *:nth-child(5){animation-delay:.54s}
+.hero-content > *:nth-child(6){animation-delay:.66s}
+
+.hero-eyebrow { display:flex; align-items:center; gap:10px; margin-bottom:18px; }
+.hero-eyebrow-line { flex:1; max-width:44px; height:2px; background:linear-gradient(90deg, var(--morado-principal), transparent); border-radius:2px; }
+.hero-eyebrow span { color:var(--morado-principal); font-size:.7rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+
+.hero-title { font-size:clamp(2.4rem, 5vw, 3.9rem); font-weight:800; line-height:1.06; margin-bottom:20px; letter-spacing:-.03em; }
+.hero-sub { color:var(--text-body); font-size:1.1rem; margin-bottom:28px; max-width:460px; line-height:1.7; }
+
+/* Hero search bar */
+.hero-search {
+  display:flex; gap:0; margin-bottom:32px; max-width:460px;
+  background:white; border-radius:50px; border:1.5px solid var(--border-light);
+  padding:5px 5px 5px 20px; box-shadow:var(--shadow-md);
+  transition:border-color .25s, box-shadow .25s;
+}
+.hero-search:focus-within { border-color:var(--morado-principal); box-shadow:0 0 0 4px rgba(124,58,237,.08), var(--shadow-md); }
+.hero-search input {
+  flex:1; border:none; outline:none; background:transparent;
+  font-family:'DM Sans', sans-serif; font-size:.95rem; color:var(--text-dark);
+}
+.hero-search input::placeholder { color:var(--text-muted); }
+.hero-search button {
+  background:linear-gradient(135deg, var(--morado-principal), var(--lila));
+  color:white; border:none; border-radius:40px; padding:10px 22px;
+  font-family:'Syne', sans-serif; font-weight:700; font-size:.85rem;
+  cursor:pointer; transition:all .25s; white-space:nowrap;
+  flex-shrink:0;
+}
+.hero-search button:hover { transform:scale(1.04); box-shadow:0 4px 14px rgba(124,58,237,.35); }
+
+.hero-actions { display:flex; gap:14px; flex-wrap:wrap; }
+.hero-stats { display:flex; gap:32px; margin-top:44px; padding-top:28px; border-top:1px solid var(--border-light); }
+.stat-item { display:flex; flex-direction:column; gap:2px; }
+.stat-num {
+  font-family:'Syne', sans-serif; font-size:1.75rem; font-weight:800;
+  background:linear-gradient(135deg, var(--morado-principal), var(--lila));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+}
+.stat-label { font-size:.78rem; color:var(--text-muted); }
+
+/* Hero visual */
+.hero-visual { position:relative; display:flex; justify-content:center; opacity:0; animation:fade-in .8s ease .5s forwards; }
+.hero-card-main {
+  background:rgba(255,255,255,.92); backdrop-filter:blur(20px) saturate(160%);
+  border-radius:28px; border:1px solid rgba(124,58,237,.12);
+  padding:28px; width:100%; max-width:390px; box-shadow:var(--shadow-lg);
+  animation:float 6s ease-in-out infinite;
+  transition:box-shadow .4s;
+}
+.hero-card-main:hover { box-shadow:var(--shadow-glow), var(--shadow-lg); animation-play-state:paused; }
+.card-header { display:flex; align-items:center; gap:12px; margin-bottom:20px; }
+.card-avatar { width:44px; height:44px; border-radius:14px; background:var(--gradient); display:flex; align-items:center; justify-content:center; font-size:1.1rem; color:white; box-shadow:0 4px 12px rgba(124,58,237,.3); }
+.card-user-name { font-weight:700; font-size:.95rem; color:var(--text-dark); }
+.card-user-role { font-size:.76rem; color:var(--text-muted); }
+.card-progress-label { font-size:.68rem; font-weight:700; color:var(--text-muted); margin-bottom:14px; text-transform:uppercase; letter-spacing:.07em; }
+.progress-bar { height:6px; background:rgba(124,58,237,.08); border-radius:99px; margin-bottom:6px; overflow:hidden; }
+.progress-fill {
+  height:100%; border-radius:99px; width:0;
+  background:linear-gradient(90deg, var(--azul), var(--morado-principal), var(--lila));
+  background-size:200%; animation:shimmer 3s linear infinite;
+  transition:width 1.2s cubic-bezier(.34,1.56,.64,1) .8s;
+}
+.hero-card-main.loaded .progress-fill-1 { width:78%; }
+.hero-card-main.loaded .progress-fill-2 { width:55%; }
+.hero-card-main.loaded .progress-fill-3 { width:91%; }
+.progress-row { display:flex; justify-content:space-between; font-size:.78rem; color:var(--text-muted); margin-bottom:6px; }
+.card-tags { display:flex; gap:7px; flex-wrap:wrap; margin-top:20px; padding-top:20px; border-top:1px solid var(--border-light); }
+.tag { padding:5px 12px; border-radius:20px; font-size:.7rem; font-weight:600; background:rgba(124,58,237,.07); color:var(--morado-principal); border:1px solid rgba(124,58,237,.14); text-decoration:none; transition:all .2s; }
+.tag:hover { background:rgba(124,58,237,.15); transform:translateY(-1px); }
+.floating-badge {
+  position:absolute; background:rgba(255,255,255,.95); border:1px solid rgba(124,58,237,.12);
+  border-radius:16px; padding:10px 16px; font-size:.78rem; font-weight:500;
+  display:flex; align-items:center; gap:8px; box-shadow:var(--shadow-md);
+  backdrop-filter:blur(12px); z-index:3;
+}
+.fb-1 { top:10px; left:-40px; animation:floatAlt 7s ease-in-out infinite; }
+.fb-2 { bottom:40px; right:-30px; animation:floatAlt 9s ease-in-out infinite reverse; }
+
+/* ============================================
+   LOGOS MARQUEE
+   ============================================ */
+#logos {
+  padding: 48px 0; background:white; border-top:1px solid var(--border-light); border-bottom:1px solid var(--border-light);
+  overflow:hidden;
+}
+.logos-label { text-align:center; font-size:.75rem; font-weight:700; color:var(--text-muted); letter-spacing:.1em; text-transform:uppercase; margin-bottom:28px; }
+.marquee-track { display:flex; overflow:hidden; }
+.marquee-inner {
+  display:flex; gap:56px; align-items:center; white-space:nowrap;
+  animation:marquee 22s linear infinite;
+  flex-shrink:0;
+}
+.marquee-track:hover .marquee-inner { animation-play-state:paused; }
+.logo-item {
+  font-family:'Syne', sans-serif; font-weight:800; font-size:1.05rem;
+  color:var(--text-muted); opacity:.5; transition:opacity .3s;
+  display:flex; align-items:center; gap:8px; user-select:none; white-space:nowrap;
+}
+.logo-item:hover { opacity:.85; color:var(--morado-principal); }
+.logo-dot { width:8px; height:8px; border-radius:50%; background:var(--morado-principal); opacity:.4; }
+
+/* ============================================
+   IMPACT SECTION
+   ============================================ */
+#impacto {
+  padding:100px 0; background:linear-gradient(135deg, var(--morado-profundo) 0%, #2D1B69 50%, #1e3a8a 100%);
+  position:relative; overflow:hidden;
+}
+#impacto::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse at 30% 50%, rgba(155,114,248,.15) 0%, transparent 60%),
+             radial-gradient(ellipse at 70% 50%, rgba(37,99,235,.12) 0%, transparent 60%);
+}
+#impacto::after {
+  content:''; position:absolute; inset:0; opacity:.04;
+  background-image:linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px);
+  background-size:48px 48px;
+}
+.impact-inner { position:relative; z-index:1; text-align:center; }
+.impact-title { font-size:clamp(1.5rem, 3vw, 2rem); font-weight:800; color:white; margin-bottom:12px; letter-spacing:-.02em; }
+.impact-sub { color:rgba(255,255,255,.6); font-size:1rem; margin-bottom:64px; }
+.impact-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:32px; }
+.impact-card {
+  background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1);
+  border-radius:24px; padding:36px 24px; text-align:center;
+  backdrop-filter:blur(10px);
+  transition:all .35s cubic-bezier(.34,1.56,.64,1);
+}
+.impact-card:hover {
+  background:rgba(255,255,255,.1); border-color:rgba(155,114,248,.4);
+  transform:translateY(-8px);
+  box-shadow:0 20px 40px rgba(0,0,0,.2);
+}
+.impact-icon { font-size:2.2rem; margin-bottom:16px; display:block; }
+.impact-num {
+  font-family:'Syne', sans-serif; font-size:clamp(2rem, 4vw, 3rem); font-weight:800;
+  color:white; line-height:1; margin-bottom:8px; display:block;
+}
+.impact-label { font-size:.88rem; color:rgba(255,255,255,.6); line-height:1.4; }
+
+/* ============================================
+   ABOUT
+   ============================================ */
+#about { padding:120px 0; position:relative; }
+#about::before {
+  content:''; position:absolute; left:0; top:0; right:0; bottom:0;
+  background:radial-gradient(ellipse at 70% 40%, rgba(124,58,237,.04) 0%, transparent 65%);
+  pointer-events:none;
+}
+.about-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+.about-features { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:40px; }
+.about-feat {
+  background:var(--bg-card); border-radius:20px; padding:22px;
+  border:1px solid var(--border-light); transition:all .35s cubic-bezier(.34,1.56,.64,1);
+  cursor:default; position:relative; overflow:hidden;
+}
+.about-feat::before { content:''; position:absolute; inset:0; border-radius:inherit; background:linear-gradient(135deg, rgba(124,58,237,.05), transparent); opacity:0; transition:opacity .3s; }
+.about-feat:hover { border-color:rgba(124,58,237,.35); transform:translateY(-6px) scale(1.02); box-shadow:var(--shadow-md); }
+.about-feat:hover::before { opacity:1; }
+.feat-icon { font-size:1.6rem; margin-bottom:10px; display:block; }
+.feat-title { font-family:'Syne', sans-serif; font-weight:700; font-size:.95rem; margin-bottom:6px; color:var(--text-dark); }
+.feat-desc { font-size:.82rem; color:var(--text-muted); }
+
+.about-visual { position:relative; }
+.about-bg-card {
+  background:var(--bg-card); border-radius:28px; border:1px solid var(--border-light);
+  padding:40px; position:relative; overflow:hidden; box-shadow:var(--shadow-md);
+}
+.about-bg-card::before { content:''; position:absolute; top:-80px; right:-80px; width:280px; height:280px; border-radius:50%; background:radial-gradient(circle, rgba(124,58,237,.08) 0%, transparent 70%); pointer-events:none; }
+.about-bg-card::after { content:''; position:absolute; bottom:-60px; left:-60px; width:200px; height:200px; border-radius:50%; background:radial-gradient(circle, rgba(37,99,235,.06) 0%, transparent 70%); pointer-events:none; }
+.mission-vision { display:flex; flex-direction:column; gap:20px; position:relative; z-index:1; }
+.mv-item { padding:20px 20px 20px 24px; background:rgba(124,58,237,.025); border-radius:14px; border-left:3px solid var(--morado-principal); transition:all .3s; }
+.mv-item:hover { background:rgba(124,58,237,.05); transform:translateX(4px); }
+.mv-item.blue-border { border-left-color:var(--lila); }
+.mv-item.blue-border:hover { background:rgba(155,114,248,.05); }
+.mv-label { font-size:.7rem; text-transform:uppercase; letter-spacing:.1em; color:var(--morado-principal); font-weight:700; margin-bottom:8px; }
+.mv-item.blue-border .mv-label { color:var(--lila); }
+.mv-text { font-size:.88rem; color:var(--text-muted); line-height:1.65; }
+
+/* ============================================
+   SERVICES
+   ============================================ */
+#servicios { padding:120px 0; }
+.services-tabs { display:flex; gap:8px; margin-bottom:48px; flex-wrap:wrap; }
+.tab-btn {
+  padding:10px 24px; border-radius:40px; font-family:'Syne', sans-serif; font-weight:700;
+  font-size:.85rem; cursor:pointer; border:1.5px solid var(--border-light);
+  background:transparent; color:var(--text-muted); transition:all .28s cubic-bezier(.34,1.56,.64,1);
+}
+.tab-btn.active { background:linear-gradient(135deg, var(--morado-principal), var(--lila)); color:white; border-color:transparent; box-shadow:0 4px 16px rgba(124,58,237,.28); transform:translateY(-1px); }
+.tab-btn:not(.active):hover { border-color:rgba(124,58,237,.3); color:var(--morado-principal); background:rgba(124,58,237,.04); }
+.tab-panel { display:none; }
+.tab-panel.active { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:18px; animation:tab-in .4s ease both; }
+.service-card {
+  background:var(--bg-card); border-radius:22px; padding:28px; border:1px solid var(--border-light);
+  transition:all .35s cubic-bezier(.34,1.56,.64,1); cursor:default; position:relative; overflow:hidden;
+}
+.service-card::after { content:''; position:absolute; bottom:0; left:0; right:0; height:3px; background:linear-gradient(90deg, var(--azul), var(--morado-principal), var(--lila)); transform:scaleX(0); transform-origin:left; transition:transform .35s ease; border-radius:0 0 22px 22px; }
+.service-card:hover { transform:translateY(-8px); border-color:rgba(124,58,237,.2); box-shadow:var(--shadow-md); }
+.service-card:hover::after { transform:scaleX(1); }
+.sc-icon { width:52px; height:52px; border-radius:16px; background:rgba(124,58,237,.07); display:flex; align-items:center; justify-content:center; font-size:1.4rem; margin-bottom:18px; transition:all .3s; border:1px solid rgba(124,58,237,.1); }
+.service-card:hover .sc-icon { background:rgba(124,58,237,.14); transform:scale(1.08) rotate(-3deg); box-shadow:0 4px 12px rgba(124,58,237,.18); }
+.sc-title { font-family:'Syne', sans-serif; font-weight:700; margin-bottom:8px; color:var(--text-dark); }
+.sc-desc { font-size:.84rem; color:var(--text-muted); line-height:1.65; }
+
+/* ============================================
+   PROGRAMS
+   ============================================ */
+#programas { padding:120px 0; }
+.programs-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:20px; }
+.program-card {
+  background:var(--bg-card); border-radius:24px; padding:32px 26px; border:1px solid var(--border-light);
+  position:relative; overflow:hidden; transition:all .35s cubic-bezier(.34,1.56,.64,1); cursor:default;
+}
+.program-card::before { content:''; position:absolute; top:-50%; right:-50%; width:200%; height:200%; background:radial-gradient(circle at top right, rgba(124,58,237,.06), transparent 60%); opacity:0; transition:opacity .4s; }
+.program-card:hover::before { opacity:1; }
+.program-card:hover { transform:translateY(-8px) scale(1.01); border-color:rgba(124,58,237,.22); box-shadow:var(--shadow-md); }
+.prog-icon { font-size:2.2rem; margin-bottom:18px; display:block; transition:transform .3s cubic-bezier(.34,1.56,.64,1); }
+.program-card:hover .prog-icon { transform:scale(1.15) rotate(-5deg); }
+.prog-title { font-family:'Syne', sans-serif; font-weight:800; font-size:1.12rem; margin-bottom:10px; color:var(--text-dark); }
+.prog-desc { font-size:.83rem; color:var(--text-muted); margin-bottom:20px; line-height:1.65; }
+.prog-tags { display:flex; gap:6px; flex-wrap:wrap; }
+.prog-tag { padding:4px 11px; border-radius:99px; font-size:.7rem; font-weight:600; background:rgba(124,58,237,.07); color:var(--morado-principal); border:1px solid rgba(124,58,237,.12); transition:all .2s; }
+
+/* ============================================
+   CONVOCATORIAS
+   ============================================ */
+#convocatorias { padding:120px 0; }
+
+/* Filtros */
+.conv-filters {
+  display:flex; gap:10px; margin-bottom:32px; flex-wrap:wrap; align-items:center;
+}
+.filter-label { font-size:.8rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:.06em; margin-right:4px; }
+.filter-btn {
+  padding:7px 18px; border-radius:99px; font-size:.8rem; font-weight:600;
+  border:1.5px solid var(--border-light); background:transparent; color:var(--text-muted);
+  cursor:pointer; transition:all .22s; font-family:'DM Sans', sans-serif;
+}
+.filter-btn.active, .filter-btn:hover { border-color:var(--morado-principal); color:var(--morado-principal); background:rgba(124,58,237,.06); }
+.filter-btn.active { background:rgba(124,58,237,.1); font-weight:700; }
+
+.conv-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:20px; }
+.conv-card {
+  background:var(--bg-card); border-radius:22px; overflow:hidden; border:1px solid var(--border-light);
+  transition:all .35s cubic-bezier(.34,1.56,.64,1); position:relative;
+}
+.conv-card[data-hidden="true"] { display:none; }
+.conv-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg, var(--azul), var(--morado-principal)); transform:scaleX(0); transform-origin:left; transition:transform .4s ease; }
+.conv-card:hover { transform:translateY(-7px); border-color:rgba(124,58,237,.2); box-shadow:var(--shadow-md); }
+.conv-card:hover::before { transform:scaleX(1); }
+.conv-header { padding:20px 24px 0; display:flex; justify-content:space-between; align-items:flex-start; }
+.conv-badge-status { padding:5px 12px; border-radius:99px; font-size:.7rem; font-weight:700; background:rgba(52,211,153,.1); color:#059669; border:1px solid rgba(52,211,153,.2); }
+.conv-mode { font-size:.75rem; color:var(--text-muted); background:rgba(124,58,237,.06); padding:4px 10px; border-radius:99px; border:1px solid rgba(124,58,237,.1); }
+.conv-body { padding:16px 24px 24px; }
+.conv-company { font-size:.78rem; color:var(--morado-principal); font-weight:600; margin-bottom:6px; }
+.conv-title { font-family:'Syne', sans-serif; font-weight:700; font-size:1.05rem; margin-bottom:10px; color:var(--text-dark); }
+.conv-tags { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:18px; }
+.conv-tag { padding:4px 10px; border-radius:99px; font-size:.72rem; background:rgba(124,58,237,.07); color:var(--morado-principal); border:1px solid rgba(124,58,237,.1); }
+.conv-footer { display:flex; justify-content:space-between; align-items:center; padding-top:16px; border-top:1px solid var(--border-light); }
+.conv-deadline { font-size:.78rem; color:var(--text-muted); }
+.conv-deadline span { color:var(--morado-principal); font-weight:600; }
+.conv-apply {
+  padding:9px 20px; border-radius:40px; font-size:.8rem; font-weight:700;
+  background:linear-gradient(135deg, var(--morado-principal), var(--lila));
+  color:white; border:none; cursor:pointer; font-family:'Syne', sans-serif;
+  transition:all .28s cubic-bezier(.34,1.56,.64,1); box-shadow:0 2px 8px rgba(124,58,237,.2);
+}
+.conv-apply:hover { transform:translateY(-2px) scale(1.04); box-shadow:0 6px 16px rgba(124,58,237,.35); }
+.conv-apply:focus-visible { outline:2px solid var(--morado-principal); outline-offset:3px; }
+
+.conv-empty { text-align:center; padding:60px 20px; color:var(--text-muted); font-size:.95rem; display:none; }
+.conv-empty.visible { display:block; }
+
+/* ============================================
+   TESTIMONIALS
+   ============================================ */
+#testimonios { padding:120px 0; }
+.testi-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:20px; }
+.testi-card {
+  background:var(--bg-card); border-radius:22px; padding:28px; border:1px solid var(--border-light);
+  transition:all .35s cubic-bezier(.34,1.56,.64,1); position:relative; overflow:hidden;
+}
+.testi-card::before { content:''; position:absolute; top:0; right:0; width:120px; height:120px; border-radius:50%; background:radial-gradient(circle, rgba(124,58,237,.05) 0%, transparent 70%); transform:translate(40px,-40px); transition:transform .4s; }
+.testi-card:hover::before { transform:translate(20px,-20px) scale(1.3); }
+.testi-card:hover { border-color:rgba(124,58,237,.2); transform:translateY(-6px); box-shadow:var(--shadow-md); }
+.testi-quote { font-size:4rem; line-height:.8; color:var(--morado-principal); font-family:'Syne', sans-serif; opacity:.15; margin-bottom:8px; display:block; }
+.testi-stars { display:flex; gap:2px; margin-bottom:14px; font-size:.85rem; color:#FBBF24; }
+.testi-text { font-size:.9rem; color:var(--text-muted); line-height:1.75; margin-bottom:22px; font-style:italic; position:relative; z-index:1; }
+.testi-author { display:flex; align-items:center; gap:12px; }
+.testi-avatar { width:44px; height:44px; border-radius:14px; background:linear-gradient(135deg, var(--morado-principal), var(--lila)); display:flex; align-items:center; justify-content:center; font-size:.9rem; font-weight:700; flex-shrink:0; color:white; box-shadow:0 3px 10px rgba(124,58,237,.25); }
+.testi-name { font-weight:600; font-size:.9rem; color:var(--text-dark); }
+.testi-role { font-size:.76rem; color:var(--text-muted); }
+
+/* ============================================
+   CONTACT + FORM VALIDATION
+   ============================================ */
+#contacto { padding:120px 0; }
+.contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; }
+.contact-links { display:flex; flex-direction:column; gap:12px; margin-top:36px; }
+.contact-link {
+  display:flex; align-items:center; gap:14px; background:var(--bg-card);
+  border-radius:18px; padding:16px 20px; border:1px solid var(--border-light);
+  text-decoration:none; color:var(--text-dark); transition:all .3s cubic-bezier(.34,1.56,.64,1);
+}
+.contact-link:hover { border-color:rgba(124,58,237,.28); transform:translateX(8px); box-shadow:var(--shadow-sm); background:rgba(124,58,237,.02); }
+.contact-link:focus-visible { outline:2px solid var(--morado-principal); outline-offset:2px; }
+.cl-icon { font-size:1.1rem; width:40px; height:40px; border-radius:12px; background:rgba(124,58,237,.07); border:1px solid rgba(124,58,237,.1); display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:all .3s; }
+.contact-link:hover .cl-icon { background:rgba(124,58,237,.14); transform:scale(1.08); }
+.cl-label { font-size:.74rem; color:var(--text-muted); }
+.cl-value { font-size:.9rem; font-weight:500; color:var(--text-dark); }
+
+.form-card {
+  background:var(--bg-card); border-radius:28px; padding:36px; border:1px solid var(--border-light);
+  box-shadow:var(--shadow-md); position:relative; overflow:hidden;
+}
+.form-card::before { content:''; position:absolute; top:-60px; right:-60px; width:200px; height:200px; border-radius:50%; background:radial-gradient(circle, rgba(124,58,237,.06) 0%, transparent 70%); pointer-events:none; }
+.contact-form { display:flex; flex-direction:column; gap:16px; }
+.form-group { display:flex; flex-direction:column; gap:6px; }
+.form-label { font-size:.78rem; font-weight:700; color:var(--text-muted); letter-spacing:.06em; text-transform:uppercase; }
+.form-input, .form-textarea, select.form-input {
+  background:rgba(124,58,237,.025); border:1.5px solid var(--border-light);
+  border-radius:14px; padding:13px 18px; color:var(--text-dark);
+  font-family:'DM Sans', sans-serif; font-size:.95rem; transition:all .25s; resize:none; outline:none;
+}
+.form-input::placeholder, .form-textarea::placeholder { color:var(--text-muted); opacity:.5; }
+.form-input:focus, .form-textarea:focus, select.form-input:focus {
+  border-color:var(--morado-principal); background:white;
+  box-shadow:0 0 0 4px rgba(124,58,237,.08);
+}
+.form-input.error, .form-textarea.error, select.form-input.error {
+  border-color:var(--rojo) !important; box-shadow:0 0 0 3px rgba(220,38,38,.08) !important;
+  animation:shake .35s ease;
+}
+.form-input.success, select.form-input.success { border-color:var(--verde) !important; }
+.field-error {
+  font-size:.76rem; color:var(--rojo); font-weight:600;
+  display:none; align-items:center; gap:4px; margin-top:2px;
+}
+.field-error.visible { display:flex; }
+.field-error::before { content:'⚠'; font-size:.7rem; }
+.form-textarea { min-height:130px; }
+.form-submit {
+  padding:15px; border-radius:40px; font-family:'Syne', sans-serif; font-weight:700;
+  font-size:1rem; background:linear-gradient(135deg, var(--morado-principal), var(--lila));
+  color:white; border:none; cursor:pointer; transition:all .3s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 3px 12px rgba(124,58,237,.28); position:relative; overflow:hidden;
+}
+.form-submit:hover { transform:translateY(-3px) scale(1.01); box-shadow:0 8px 24px rgba(124,58,237,.38); }
+.form-submit:focus-visible { outline:2px solid var(--morado-principal); outline-offset:3px; }
+.form-submit:disabled { opacity:.7; cursor:not-allowed; transform:none; }
+
+/* Social */
+.social-links { display:flex; gap:10px; }
+.social-link {
+  width:38px; height:38px; border-radius:12px; background:rgba(124,58,237,.06);
+  display:flex; align-items:center; justify-content:center; font-size:.85rem;
+  text-decoration:none; color:var(--morado-principal); border:1px solid rgba(124,58,237,.12);
+  transition:all .28s cubic-bezier(.34,1.56,.64,1); font-weight:700; font-family:'Syne', sans-serif;
+}
+.social-link:hover { background:linear-gradient(135deg, var(--morado-principal), var(--lila)); color:white; border-color:transparent; transform:translateY(-4px) scale(1.08); box-shadow:0 6px 16px rgba(124,58,237,.3); }
+.social-link:focus-visible { outline:2px solid var(--morado-principal); outline-offset:3px; }
+
+/* ============================================
+   FOOTER CTA
+   ============================================ */
+#footer-cta {
+  padding: 80px 0; text-align:center;
+  background:linear-gradient(135deg, var(--morado-profundo), #2D1B69);
+  position:relative; overflow:hidden;
+}
+#footer-cta::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse at 50% 50%, rgba(155,114,248,.15) 0%, transparent 70%);
+}
+.fcta-inner { position:relative; z-index:1; }
+.fcta-badge {
+  display:inline-flex; align-items:center; gap:7px;
+  background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.15);
+  color:rgba(255,255,255,.8); font-size:.7rem; font-weight:700;
+  letter-spacing:.09em; text-transform:uppercase;
+  padding:5px 14px; border-radius:99px; margin-bottom:20px;
+}
+.fcta-title { font-size:clamp(1.8rem, 4vw, 2.8rem); font-weight:800; color:white; margin-bottom:14px; letter-spacing:-.02em; }
+.fcta-sub { color:rgba(255,255,255,.6); font-size:1rem; margin-bottom:40px; max-width:460px; margin-left:auto; margin-right:auto; line-height:1.7; }
+.fcta-actions { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+.btn-white {
+  background:white; color:var(--morado-principal);
+  box-shadow:0 4px 20px rgba(0,0,0,.2);
+}
+.btn-white:hover { transform:translateY(-3px) scale(1.02); box-shadow:0 8px 30px rgba(0,0,0,.25); }
+.btn-ghost {
+  background:transparent; color:rgba(255,255,255,.8);
+  border:1.5px solid rgba(255,255,255,.25);
+}
+.btn-ghost:hover { background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.5); transform:translateY(-3px); }
+
+/* ============================================
+   FOOTER
+   ============================================ */
+footer {
+  background:white; border-top:1px solid var(--border-light); padding:60px 0 30px;
+  position:relative;
+}
+footer::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg, transparent, var(--morado-principal), var(--lila), transparent); opacity:.4; }
+.footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:48px; margin-bottom:48px; }
+.footer-brand p { font-size:.87rem; color:var(--text-muted); margin-top:14px; max-width:280px; line-height:1.7; }
+.footer-col h4 { font-family:'Syne', sans-serif; font-weight:700; margin-bottom:18px; font-size:.95rem; color:var(--text-dark); }
+.footer-links { list-style:none; display:flex; flex-direction:column; gap:10px; }
+.footer-links a {
+  color:var(--text-muted); text-decoration:none; font-size:.87rem;
+  transition:all .2s; display:inline-flex; align-items:center; gap:5px;
+}
+.footer-links a::before { content:'→'; font-size:.7rem; opacity:0; transform:translateX(-5px); transition:all .2s; }
+.footer-links a:hover { color:var(--morado-principal); padding-left:4px; }
+.footer-links a:hover::before { opacity:1; transform:translateX(0); }
+.footer-bottom { padding-top:24px; border-top:1px solid var(--border-light); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+.footer-copy { font-size:.82rem; color:var(--text-muted); }
+
+/* ============================================
+   DIVIDERS & UTILITIES
+   ============================================ */
+.section-divider { height:1px; background:linear-gradient(90deg, transparent 0%, rgba(124,58,237,.2) 30%, rgba(155,114,248,.3) 60%, transparent 100%); }
+
+/* ============================================
+   SCROLL REVEAL
+   ============================================ */
+.reveal { opacity:0; transform:translateY(36px); transition:opacity .65s ease, transform .65s cubic-bezier(.22,1,.36,1); }
+.reveal.visible { opacity:1; transform:translateY(0); }
+.reveal-stagger > * { opacity:0; transform:translateY(24px); transition:opacity .5s ease, transform .5s cubic-bezier(.22,1,.36,1); }
+.reveal-stagger.visible > *:nth-child(1){opacity:1;transform:none;transition-delay:.04s}
+.reveal-stagger.visible > *:nth-child(2){opacity:1;transform:none;transition-delay:.1s}
+.reveal-stagger.visible > *:nth-child(3){opacity:1;transform:none;transition-delay:.16s}
+.reveal-stagger.visible > *:nth-child(4){opacity:1;transform:none;transition-delay:.22s}
+
+/* ============================================
+   MOBILE MENU
+   ============================================ */
+.mobile-menu {
+  display:none; position:fixed; top:0; left:0; right:0; bottom:0;
+  background:rgba(248,247,255,.97); backdrop-filter:blur(32px) saturate(180%);
+  z-index:99; flex-direction:column; align-items:center; justify-content:center; gap:24px;
+}
+.mobile-menu.open { display:flex; animation:menu-in .3s ease both; }
+.mobile-menu a { color:var(--text-dark); text-decoration:none; font-family:'Syne', sans-serif; font-weight:800; font-size:1.5rem; transition:all .2s; }
+.mobile-menu a:not(.btn):hover { color:var(--morado-principal); transform:translateX(6px); }
+.mobile-close { position:absolute; top:24px; right:28px; font-size:1.4rem; cursor:pointer; color:var(--text-muted); width:36px; height:36px; display:flex; align-items:center; justify-content:center; border-radius:10px; transition:all .2s; background:none; border:none; }
+.mobile-close:hover { color:var(--morado-principal); background:rgba(124,58,237,.08); }
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 960px) {
+  .impact-grid { grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width: 900px) {
+  .hero-grid, .about-grid, .contact-grid { grid-template-columns:1fr; }
+  .hero-visual { display:none; }
+  .footer-grid { grid-template-columns:1fr 1fr; }
+  .nav-links, .nav-cta .btn-outline { display:none; }
+  .hamburger { display:flex; }
+}
+@media (max-width: 600px) {
+  .footer-grid { grid-template-columns:1fr; }
+  .services-tabs { flex-wrap:wrap; }
+  .about-features { grid-template-columns:1fr; }
+  .footer-bottom { flex-direction:column; text-align:center; }
+  .hero-stats { gap:20px; flex-wrap:wrap; }
+  .impact-grid { grid-template-columns:1fr 1fr; gap:16px; }
+  .hero-search { max-width:100%; }
+  .fcta-actions { flex-direction:column; align-items:center; }
+}
+@media (max-width: 400px) {
+  .impact-grid { grid-template-columns:1fr; }
+}
+
+/* Focus visible global */
+:focus-visible { outline: 2px solid var(--morado-principal); outline-offset: 2px; }
+</style>
+</head>
+<body>
+
+<!-- SCROLL PROGRESS -->
+<div id="scroll-progress" role="progressbar" aria-label="Progreso de lectura"></div>
+
+<!-- NAV -->
+<nav id="navbar" role="navigation" aria-label="Navegación principal">
+  <div class="container nav-inner">
+    <a href="#home" class="logo" aria-label="HeyTalent — Ir al inicio">HeyTalent</a>
+    <ul class="nav-links" role="list">
+      <li><a href="#about">Nosotros</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#programas">Programas</a></li>
+      <li><a href="#convocatorias">Convocatorias</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#contacto" class="btn btn-outline">Iniciar sesión</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Menú de navegación">
+  <button class="mobile-close" id="mobileClose" aria-label="Cerrar menú">✕</button>
+  <a href="#about" onclick="closeMobile()">Nosotros</a>
+  <a href="#servicios" onclick="closeMobile()">Servicios</a>
+  <a href="#programas" onclick="closeMobile()">Programas</a>
+  <a href="#convocatorias" onclick="closeMobile()">Convocatorias</a>
+  <a href="#contacto" onclick="closeMobile()">Contacto</a>
+  <a href="#convocatorias" class="btn btn-primary" onclick="closeMobile()">Únete ahora →</a>
+</div>
+
+<!-- HERO -->
+<section id="home" aria-label="Sección principal">
+  <div class="hero-grid-pattern" aria-hidden="true"></div>
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+  </div>
+  <div class="container hero-grid">
+    <div class="hero-content">
+      <div class="hero-eyebrow" aria-hidden="true">
+        <div class="hero-eyebrow-line"></div>
+        <span>Plataforma de talento joven</span>
+      </div>
+      <h1 class="hero-title">
+        Impulsamos el <span class="highlight">talento joven</span> hacia oportunidades reales pibbles
+      </h1>
+      <p class="hero-sub">Conecta, aprende y crece con proyectos reales de empresas que buscan exactamente lo que tú puedes ofrecer.</p>
+      <div class="hero-search" role="search">
+        <label for="hero-search-input" class="sr-only">Buscar convocatorias</label>
+        <input id="hero-search-input" type="search" placeholder="Busca por rol, área o empresa..." aria-label="Buscar convocatorias">
+        <button type="button" onclick="searchConvs()" aria-label="Buscar">Buscar →</button>
+      </div>
+      <div class="hero-actions">
+        <a href="#convocatorias" class="btn btn-primary">Ver convocatorias →</a>
+        <a href="#about" class="btn btn-outline">Conocer más</a>
+      </div>
+      <div class="hero-stats" aria-label="Estadísticas clave">
+        <div class="stat-item">
+          <span class="stat-num" data-target="2400" data-suffix="K" data-prefix="+">+2.4K</span>
+          <span class="stat-label">Talentos activos</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="94" data-suffix="%">94%</span>
+          <span class="stat-label">Tasa de colocación</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="180" data-suffix="+">180+</span>
+          <span class="stat-label">Empresas aliadas</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hero-card-main" id="heroCard">
+        <div class="card-header">
+          <div class="card-avatar" aria-hidden="true">🚀</div>
+          <div>
+            <div class="card-user-name">Carlos Mendoza</div>
+            <div class="card-user-role">Frontend Developer · Lima</div>
+          </div>
+        </div>
+        <div class="card-progress-label">Progreso del perfil</div>
+        <div class="progress-row"><span>React & Hooks</span><span>78%</span></div>
+        <div class="progress-bar" role="progressbar" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100" aria-label="React & Hooks: 78%"><div class="progress-fill progress-fill-1"></div></div>
+        <div class="progress-row"><span>Node.js</span><span>55%</span></div>
+        <div class="progress-bar" role="progressbar" aria-valuenow="55" aria-label="Node.js: 55%"><div class="progress-fill progress-fill-2"></div></div>
+        <div class="progress-row"><span>UI Design</span><span>91%</span></div>
+        <div class="progress-bar" role="progressbar" aria-valuenow="91" aria-label="UI Design: 91%"><div class="progress-fill progress-fill-3"></div></div>
+        <div class="card-tags">
+          <span class="tag">JavaScript</span>
+          <span class="tag">React</span>
+          <span class="tag">Figma</span>
+          <span class="tag">Git</span>
+        </div>
+      </div>
+      <div class="floating-badge fb-1"><span aria-hidden="true">✅</span><span>Perfil verificado</span></div>
+      <div class="floating-badge fb-2"><span aria-hidden="true">💼</span><span>3 ofertas activas</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGOS MARQUEE -->
+<section id="logos" aria-label="Empresas que confían en HeyTalent">
+  <div class="logos-label">Confían en nuestro talento</div>
+  <div class="marquee-track" aria-hidden="true">
+    <div class="marquee-inner">
+      <span class="logo-item"><span class="logo-dot"></span>Startups Latam</span>
+      <span class="logo-item"><span class="logo-dot"></span>TechCo Ventures</span>
+      <span class="logo-item"><span class="logo-dot"></span>Agencia Krea</span>
+      <span class="logo-item"><span class="logo-dot"></span>Mercado Digital</span>
+      <span class="logo-item"><span class="logo-dot"></span>InnovaHub</span>
+      <span class="logo-item"><span class="logo-dot"></span>CloudNative Co.</span>
+      <span class="logo-item"><span class="logo-dot"></span>Pixel Studio</span>
+      <span class="logo-item"><span class="logo-dot"></span>DataFlow Labs</span>
+      <span class="logo-item"><span class="logo-dot"></span>Fintech Latam</span>
+      <span class="logo-item"><span class="logo-dot"></span>UX Masters</span>
+      <!-- duplicado para loop infinito -->
+      <span class="logo-item"><span class="logo-dot"></span>Startups Latam</span>
+      <span class="logo-item"><span class="logo-dot"></span>TechCo Ventures</span>
+      <span class="logo-item"><span class="logo-dot"></span>Agencia Krea</span>
+      <span class="logo-item"><span class="logo-dot"></span>Mercado Digital</span>
+      <span class="logo-item"><span class="logo-dot"></span>InnovaHub</span>
+      <span class="logo-item"><span class="logo-dot"></span>CloudNative Co.</span>
+      <span class="logo-item"><span class="logo-dot"></span>Pixel Studio</span>
+      <span class="logo-item"><span class="logo-dot"></span>DataFlow Labs</span>
+      <span class="logo-item"><span class="logo-dot"></span>Fintech Latam</span>
+      <span class="logo-item"><span class="logo-dot"></span>UX Masters</span>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- IMPACT METRICS -->
+<section id="impacto" aria-label="Nuestro impacto">
+  <div class="container impact-inner">
+    <div class="reveal">
+      <p class="impact-sub">Nuestros números hablan por sí solos</p>
+      <h2 class="impact-title">El impacto de HeyTalent en Latinoamérica</h2>
+    </div>
+    <div class="impact-grid reveal-stagger reveal">
+      <div class="impact-card">
+        <span class="impact-icon" aria-hidden="true">🎓</span>
+        <span class="impact-num" data-target="2400" data-display="+2.4K">+2.4K</span>
+        <span class="impact-label">Talentos formados y conectados</span>
+      </div>
+      <div class="impact-card">
+        <span class="impact-icon" aria-hidden="true">🏢</span>
+        <span class="impact-num" data-target="180" data-display="180+">180+</span>
+        <span class="impact-label">Empresas con talento activo</span>
+      </div>
+      <div class="impact-card">
+        <span class="impact-icon" aria-hidden="true">📍</span>
+        <span class="impact-num" data-target="14" data-display="14">14</span>
+        <span class="impact-label">Países de Latinoamérica</span>
+      </div>
+      <div class="impact-card">
+        <span class="impact-icon" aria-hidden="true">⚡</span>
+        <span class="impact-num" data-target="72" data-display="&lt;72h">&lt;72h</span>
+        <span class="impact-label">Tiempo promedio de conexión</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ABOUT -->
+<section id="about" aria-label="Quiénes somos">
+  <div class="container">
+    <div class="about-grid">
+      <div class="reveal">
+        <span class="badge">Quiénes somos</span>
+        <h2 class="section-title">Conectamos talento con el <span class="highlight">futuro laboral</span></h2>
+        <p style="font-size:1rem;line-height:1.8;">HeyTalent es una plataforma que une a jóvenes con talento con empresas que buscan frescura, energía y habilidades reales. No somos una bolsa de trabajo más — somos un ecosistema de crecimiento.</p>
+        <div class="about-features">
+          <div class="about-feat">
+            <span class="feat-icon" aria-hidden="true">🎯</span>
+            <div class="feat-title">Enfoque real</div>
+            <div class="feat-desc">Proyectos con impacto medible desde el primer día.</div>
+          </div>
+          <div class="about-feat">
+            <span class="feat-icon" aria-hidden="true">🤝</span>
+            <div class="feat-title">Mentores activos</div>
+            <div class="feat-desc">Profesionales del sector que guían tu desarrollo.</div>
+          </div>
+          <div class="about-feat">
+            <span class="feat-icon" aria-hidden="true">⚡</span>
+            <div class="feat-title">Acceso rápido</div>
+            <div class="feat-desc">Conecta con oportunidades en menos de 72 horas.</div>
+          </div>
+          <div class="about-feat">
+            <span class="feat-icon" aria-hidden="true">🌍</span>
+            <div class="feat-title">100% remoto</div>
+            <div class="feat-desc">Trabaja desde cualquier lugar de Latinoamérica.</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-visual reveal">
+        <div class="about-bg-card">
+          <span class="badge">Nuestra esencia</span>
+          <div class="mission-vision">
+            <div class="mv-item">
+              <div class="mv-label">🎯 Misión</div>
+              <div class="mv-text">Conectar el talento joven latinoamericano con oportunidades reales de crecimiento profesional, eliminando las barreras de experiencia que frenan a una generación entera.</div>
+            </div>
+            <div class="mv-item blue-border">
+              <div class="mv-label">🔭 Visión</div>
+              <div class="mv-text">Ser la plataforma de referencia para la nueva generación de profesionales: preparados, conectados y capaces de transformar cualquier industria.</div>
+            </div>
+            <div class="mv-item" style="border-left-color:var(--lila)">
+              <div class="mv-label" style="color:var(--lila)">💡 Valores</div>
+              <div class="mv-text">Autenticidad, crecimiento continuo, colaboración y diversidad de ideas. Creemos en el talento, no solo en el título.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- SERVICES -->
+<section id="servicios" aria-label="Servicios">
+  <div class="container">
+    <div style="text-align:center;max-width:600px;margin:0 auto;" class="reveal">
+      <span class="badge">Lo que ofrecemos</span>
+      <h2 class="section-title">Soluciones para <span class="highlight">cada lado</span></h2>
+      <p class="section-sub" style="margin:0 auto 36px;">Tanto si eres un joven buscando oportunidades como si eres una empresa buscando talento fresco, HeyTalent tiene algo para ti.</p>
+    </div>
+    <div class="services-tabs reveal" role="tablist" aria-label="Selecciona tipo de usuario">
+      <button class="tab-btn active" onclick="switchTab('talentos', this)" role="tab" aria-selected="true" aria-controls="tab-talentos">👤 Para talentos</button>
+      <button class="tab-btn" onclick="switchTab('empresas', this)" role="tab" aria-selected="false" aria-controls="tab-empresas">🏢 Para empresas</button>
+    </div>
+    <div class="tab-panel active reveal-stagger" id="tab-talentos" role="tabpanel">
+      <div class="service-card">
+        <div class="sc-icon" aria-hidden="true">📚</div>
+        <div class="sc-title">Formación práctica</div>
+        <div class="sc-desc">Programas intensivos con metodología hands-on. Aprendes haciendo, no solo escuchando.</div>
+      </div>
+      <div class="service-card">
+        <div class="sc-icon" aria-hidden="true">💼</div>
+        <div class="sc-title">Proyectos reales</div>
+        <div class="sc-desc">Trabaja en retos reales de empresas y construye un portafolio que impresione desde el día uno.</div>
+      </div>
+      <div class="service-card">
+        <div class="sc-icon" aria-hidden="true">🌐</div>
+        <div class="sc-title">Comunidad activa</div>
+        <div class="sc-desc">Únete a una red de más de 2,400 jóvenes talentosos, mentores y profesionales del sector.</div>
+      </div>
+      <div class="service-card">
+        <div class="sc-icon" aria-hidden="true">🎯</div>
+        <div class="sc-title">Oportunidades laborales</div>
+        <div class="sc-desc">Acceso exclusivo a ofertas de trabajo, prácticas y proyectos freelance de empresas líderes.</div>
+      </div>
+    </div>
+    <div class="tab-panel reveal-stagger" id="tab-empresas" role="tabpanel">
+      <div class="service-card">
+        <div class="sc-icon" aria-hidden="true">🔍</div>
+        <div class="sc-title">Reclutamiento</div>
+        <div class="sc-desc">Accede a un pool de candidatos preseleccionados y verificados listos para trabajar.</div>
+      </div>
+      <div class="service-card">
+        <div class="sc-icon" aria-hidden="true">⭐</div>
+        <div class="sc-title">Selección de talento</div>
+        <div class="sc-desc">Filtramos perfiles según tus necesidades específicas, cultura de empresa y stack técnico.</div>
+      </div>
+      <div class="service-card">
+        <div class="sc-icon" aria-hidden="true">💡</div>
+        <div class="sc-title">Consultoría</div>
+        <div class="sc-desc">Te asesoramos en estrategias de employer branding y captación de talento joven.</div>
+      </div>
+      <div class="service-card">
+        <div class="sc-icon" aria-hidden="true">🚀</div>
+        <div class="sc-title">Proyectos piloto</div>
+        <div class="sc-desc">Prueba talento en proyectos de corta duración antes de incorporarlo a tu equipo.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- PROGRAMS -->
+<section id="programas" aria-label="Programas de formación">
+  <div class="container">
+    <div class="reveal">
+      <span class="badge">Áreas de formación</span>
+      <h2 class="section-title">Elige tu <span class="highlight">camino</span></h2>
+      <p class="section-sub">Programas intensivos diseñados para que domines las habilidades más demandadas del mercado actual.</p>
+    </div>
+    <div class="programs-grid reveal-stagger reveal">
+      <div class="program-card">
+        <span class="prog-icon" aria-hidden="true">📣</span>
+        <div class="prog-title">Marketing Digital</div>
+        <div class="prog-desc">Estrategia, contenidos, paid media, analítica y branding. Todo para que domines el ecosistema digital.</div>
+        <div class="prog-tags">
+          <span class="prog-tag">SEO</span><span class="prog-tag">Social Ads</span><span class="prog-tag">Content</span><span class="prog-tag">Analytics</span>
+        </div>
+      </div>
+      <div class="program-card">
+        <span class="prog-icon" aria-hidden="true">💻</span>
+        <div class="prog-title">Desarrollo Web</div>
+        <div class="prog-desc">Frontend, backend y full-stack. Aprende las tecnologías que usan las startups más innovadoras.</div>
+        <div class="prog-tags">
+          <span class="prog-tag">React</span><span class="prog-tag">Node.js</span><span class="prog-tag">Python</span><span class="prog-tag">APIs</span>
+        </div>
+      </div>
+      <div class="program-card">
+        <span class="prog-icon" aria-hidden="true">🎨</span>
+        <div class="prog-title">Diseño Gráfico</div>
+        <div class="prog-desc">UI/UX, branding, motion design y diseño editorial. Crea experiencias visuales que conectan.</div>
+        <div class="prog-tags">
+          <span class="prog-tag">Figma</span><span class="prog-tag">Illustrator</span><span class="prog-tag">UI/UX</span><span class="prog-tag">Branding</span>
+        </div>
+      </div>
+      <div class="program-card">
+        <span class="prog-icon" aria-hidden="true">📊</span>
+        <div class="prog-title">Otros Programas</div>
+        <div class="prog-desc">Data analytics, product management, growth hacking y más áreas en constante expansión.</div>
+        <div class="prog-tags">
+          <span class="prog-tag">Data</span><span class="prog-tag">Product</span><span class="prog-tag">Growth</span><span class="prog-tag">+más</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CONVOCATORIAS -->
+<section id="convocatorias" aria-label="Convocatorias abiertas">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;margin-bottom:32px;" class="reveal">
+      <div>
+        <span class="badge">Oportunidades activas</span>
+        <h2 class="section-title">Convocatorias <span class="highlight">abiertas</span></h2>
+      </div>
+      <a href="#" class="btn btn-outline">Ver todas →</a>
+    </div>
+    <!-- Filtros -->
+    <div class="conv-filters reveal" role="group" aria-label="Filtros de convocatorias">
+      <span class="filter-label" aria-hidden="true">Filtrar:</span>
+      <button class="filter-btn active" data-filter="all" onclick="filterConvs('all', this)" aria-pressed="true">Todas</button>
+      <button class="filter-btn" data-filter="remoto" onclick="filterConvs('remoto', this)" aria-pressed="false">🌐 Remoto</button>
+      <button class="filter-btn" data-filter="hibrido" onclick="filterConvs('hibrido', this)" aria-pressed="false">🏢 Híbrido</button>
+      <button class="filter-btn" data-filter="marketing" onclick="filterConvs('marketing', this)" aria-pressed="false">📣 Marketing</button>
+      <button class="filter-btn" data-filter="tech" onclick="filterConvs('tech', this)" aria-pressed="false">💻 Tech</button>
+      <button class="filter-btn" data-filter="diseno" onclick="filterConvs('diseno', this)" aria-pressed="false">🎨 Diseño</button>
+    </div>
+    <div class="conv-grid reveal" id="convGrid">
+      <div class="conv-card" data-mode="remoto" data-area="marketing">
+        <div class="conv-header">
+          <span class="conv-badge-status">🟢 Activa</span>
+          <span class="conv-mode">Remoto</span>
+        </div>
+        <div class="conv-body">
+          <div class="conv-company">Startups Latam · Lima, PE</div>
+          <div class="conv-title">Social Media Manager Jr.</div>
+          <div class="conv-tags"><span class="conv-tag">Marketing</span><span class="conv-tag">Instagram</span><span class="conv-tag">Canva</span></div>
+          <div class="conv-footer">
+            <div class="conv-deadline">Cierra: <span>30 Abr 2026</span></div>
+            <button class="conv-apply" aria-label="Aplicar a Social Media Manager Jr.">Aplicar →</button>
+          </div>
+        </div>
+      </div>
+      <div class="conv-card" data-mode="hibrido" data-area="tech">
+        <div class="conv-header">
+          <span class="conv-badge-status">🟢 Activa</span>
+          <span class="conv-mode">Híbrido</span>
+        </div>
+        <div class="conv-body">
+          <div class="conv-company">TechCo Ventures · Bogotá, CO</div>
+          <div class="conv-title">Frontend Developer Trainee</div>
+          <div class="conv-tags"><span class="conv-tag">React</span><span class="conv-tag">JavaScript</span><span class="conv-tag">CSS</span></div>
+          <div class="conv-footer">
+            <div class="conv-deadline">Cierra: <span>5 May 2026</span></div>
+            <button class="conv-apply" aria-label="Aplicar a Frontend Developer Trainee">Aplicar →</button>
+          </div>
+        </div>
+      </div>
+      <div class="conv-card" data-mode="remoto" data-area="diseno">
+        <div class="conv-header">
+          <span class="conv-badge-status">🟢 Activa</span>
+          <span class="conv-mode">Remoto</span>
+        </div>
+        <div class="conv-body">
+          <div class="conv-company">Agencia Krea · CDMX, MX</div>
+          <div class="conv-title">Diseñador UX/UI — Prácticas</div>
+          <div class="conv-tags"><span class="conv-tag">Figma</span><span class="conv-tag">Prototipado</span><span class="conv-tag">UX</span></div>
+          <div class="conv-footer">
+            <div class="conv-deadline">Cierra: <span>12 May 2026</span></div>
+            <button class="conv-apply" aria-label="Aplicar a Diseñador UX/UI">Aplicar →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="conv-empty" id="convEmpty" role="status" aria-live="polite">
+      <p>😕 No hay convocatorias con ese filtro por ahora.</p>
+      <button class="btn btn-outline" style="margin-top:16px" onclick="filterConvs('all', document.querySelector('[data-filter=all]'))">Ver todas</button>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- TESTIMONIALS -->
+<section id="testimonios" aria-label="Testimonios">
+  <div class="container">
+    <div style="text-align:center;max-width:580px;margin:0 auto 52px;" class="reveal">
+      <span class="badge">Historias reales</span>
+      <h2 class="section-title">Lo que dicen <span class="highlight">nuestros talentos</span></h2>
+    </div>
+    <div class="testi-grid reveal-stagger reveal">
+      <article class="testi-card">
+        <span class="testi-quote" aria-hidden="true">"</span>
+        <div class="testi-stars" aria-label="5 de 5 estrellas">★★★★★</div>
+        <blockquote class="testi-text">HeyTalent me dio la oportunidad que ninguna empresa me daba. A los 3 meses ya tenía mi primer contrato real en una startup de tecnología. ¡Impresionante!</blockquote>
+        <div class="testi-author">
+          <div class="testi-avatar" aria-hidden="true">AM</div>
+          <div>
+            <div class="testi-name">Andrea Morales</div>
+            <div class="testi-role">Marketing Digital · Lima, Perú</div>
+          </div>
+        </div>
+      </article>
+      <article class="testi-card">
+        <span class="testi-quote" aria-hidden="true">"</span>
+        <div class="testi-stars" aria-label="5 de 5 estrellas">★★★★★</div>
+        <blockquote class="testi-text">El programa de desarrollo web es brutal. Aprendí más en 2 meses que en dos años de universidad. Los proyectos reales hacen toda la diferencia.</blockquote>
+        <div class="testi-author">
+          <div class="testi-avatar" aria-hidden="true">JR</div>
+          <div>
+            <div class="testi-name">Juan Ramírez</div>
+            <div class="testi-role">Frontend Dev · Bogotá, Colombia</div>
+          </div>
+        </div>
+      </article>
+      <article class="testi-card">
+        <span class="testi-quote" aria-hidden="true">"</span>
+        <div class="testi-stars" aria-label="5 de 5 estrellas">★★★★★</div>
+        <blockquote class="testi-text">La comunidad de HeyTalent es lo mejor. Conseguí mi trabajo actual a través de una conexión que hice en el programa de diseño. 100% recomendado.</blockquote>
+        <div class="testi-author">
+          <div class="testi-avatar" aria-hidden="true">SV</div>
+          <div>
+            <div class="testi-name">Sofía Vargas</div>
+            <div class="testi-role">UI/UX Designer · CDMX, México</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CONTACT -->
+<section id="contacto" aria-label="Contacto">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="reveal">
+        <span class="badge">Hablemos</span>
+        <h2 class="section-title">¿Listo para dar el <span class="highlight">siguiente paso</span>?</h2>
+        <p style="font-size:1rem;line-height:1.8;margin-bottom:8px;">Ya sea que seas un talento buscando oportunidades o una empresa buscando candidatos, estamos aquí para ayudarte.</p>
+        <div class="contact-links">
+          <a href="mailto:hola@heytalent.io" class="contact-link" aria-label="Enviar email a hola@heytalent.io">
+            <div class="cl-icon" aria-hidden="true">✉️</div>
+            <div><div class="cl-label">Email</div><div class="cl-value">hola@heytalent.io</div></div>
+          </a>
+          <a href="https://wa.me/51900000000" class="contact-link" aria-label="Contactar por WhatsApp">
+            <div class="cl-icon" aria-hidden="true">💬</div>
+            <div><div class="cl-label">WhatsApp</div><div class="cl-value">+51 900 000 000</div></div>
+          </a>
+          <a href="#" class="contact-link" aria-label="Ver ubicación: Lima, Perú">
+            <div class="cl-icon" aria-hidden="true">📍</div>
+            <div><div class="cl-label">Ubicación</div><div class="cl-value">Lima, Perú · 100% Remoto</div></div>
+          </a>
+        </div>
+        <div class="social-links" style="margin-top:24px;" aria-label="Redes sociales">
+          <a href="#" class="social-link" aria-label="LinkedIn de HeyTalent">in</a>
+          <a href="#" class="social-link" aria-label="Instagram de HeyTalent">ig</a>
+          <a href="#" class="social-link" aria-label="Twitter/X de HeyTalent">tw</a>
+          <a href="#" class="social-link" aria-label="YouTube de HeyTalent">yt</a>
+          <a href="#" class="social-link" aria-label="TikTok de HeyTalent">tk</a>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="form-card">
+          <h3 style="font-size:1.25rem;margin-bottom:6px;color:var(--text-dark);font-family:'Syne',sans-serif;font-weight:800;">Envíanos un mensaje</h3>
+          <p style="font-size:.85rem;margin-bottom:28px;">Te respondemos en menos de 24 horas.</p>
+          <div class="contact-form" id="contactForm" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="f-nombre">Nombre completo</label>
+              <input type="text" id="f-nombre" class="form-input" placeholder="Tu nombre aquí" autocomplete="name" aria-required="true">
+              <span class="field-error" id="err-nombre" role="alert">Ingresa tu nombre completo</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-email">Correo electrónico</label>
+              <input type="email" id="f-email" class="form-input" placeholder="tu@email.com" autocomplete="email" aria-required="true">
+              <span class="field-error" id="err-email" role="alert">Ingresa un correo válido</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-tipo">Soy...</label>
+              <select id="f-tipo" class="form-input" style="appearance:none;" aria-required="true">
+                <option value="" disabled selected>Selecciona una opción</option>
+                <option value="talento">Un talento buscando oportunidades</option>
+                <option value="empresa">Una empresa buscando talento</option>
+                <option value="info">Solo quiero saber más</option>
+              </select>
+              <span class="field-error" id="err-tipo" role="alert">Selecciona una opción</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-mensaje">Mensaje</label>
+              <textarea id="f-mensaje" class="form-textarea" placeholder="Cuéntanos en qué podemos ayudarte..." aria-required="true"></textarea>
+              <span class="field-error" id="err-mensaje" role="alert">Escribe un mensaje (mínimo 10 caracteres)</span>
+            </div>
+            <button class="form-submit" type="button" onclick="submitForm(this)" aria-label="Enviar mensaje">Enviar mensaje →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<section id="footer-cta" aria-label="Llamada a la acción">
+  <div class="container fcta-inner reveal">
+    <div class="fcta-badge">¿Esperando qué?</div>
+    <h2 class="fcta-title">Empieza hoy. Es gratis.</h2>
+    <p class="fcta-sub">Más de 2,400 talentos ya dieron el paso. Crea tu perfil en menos de 5 minutos y conecta con oportunidades reales.</p>
+    <div class="fcta-actions">
+      <a href="#convocatorias" class="btn btn-white">Crear perfil gratis →</a>
+      <a href="#contacto" class="btn btn-ghost">Hablar con el equipo</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="logo" style="font-size:1.6rem;" aria-label="HeyTalent — Inicio">HeyTalent</a>
+        <p>Impulsamos el talento joven hacia oportunidades reales. Conectamos, formamos y crecemos juntos.</p>
+        <div class="social-links" style="margin-top:20px;" aria-label="Redes sociales">
+          <a href="#" class="social-link" aria-label="LinkedIn">in</a>
+          <a href="#" class="social-link" aria-label="Instagram">ig</a>
+          <a href="#" class="social-link" aria-label="Twitter">tw</a>
+          <a href="#" class="social-link" aria-label="YouTube">yt</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Plataforma</h4>
+        <ul class="footer-links">
+          <li><a href="#programas">Programas</a></li>
+          <li><a href="#convocatorias">Convocatorias</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#">Comunidad</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Empresa</h4>
+        <ul class="footer-links">
+          <li><a href="#about">Sobre nosotros</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Prensa</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul class="footer-links">
+          <li><a href="#">Términos de uso</a></li>
+          <li><a href="#">Privacidad</a></li>
+          <li><a href="#">Cookies</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 HeyTalent. Todos los derechos reservados.</div>
+      <div style="font-size:.82rem;color:var(--text-muted);">Hecho con 💜 para la nueva generación</div>
+    </div>
+  </div>
+</footer>
+
+<!-- sr-only utility -->
+<style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}</style>
+
+<script>
+/* ─── SCROLL PROGRESS ─── */
+const progress = document.getElementById('scroll-progress');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  progress.style.width = pct + '%';
+  progress.setAttribute('aria-valuenow', Math.round(pct));
+}, { passive: true });
+
+/* ─── NAV SCROLL + SPY ─── */
+const navbar = document.getElementById('navbar');
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
+  // Active link spy
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 120) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+  });
+}, { passive: true });
+
+/* ─── MOBILE MENU ─── */
+const hamburger = document.getElementById('hamburger');
+hamburger.addEventListener('click', () => {
+  const menu = document.getElementById('mobileMenu');
+  const open = !menu.classList.contains('open');
+  menu.classList.toggle('open', open);
+  hamburger.classList.toggle('active', open);
+  hamburger.setAttribute('aria-expanded', open);
+});
+document.getElementById('mobileClose').addEventListener('click', closeMobile);
+function closeMobile() {
+  document.getElementById('mobileMenu').classList.remove('open');
+  hamburger.classList.remove('active');
+  hamburger.setAttribute('aria-expanded', 'false');
+}
+// Close on ESC
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMobile(); });
+
+/* ─── TAB SWITCHING ─── */
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.remove('active');
+    b.setAttribute('aria-selected', 'false');
+  });
+  const panel = document.getElementById('tab-' + tabId);
+  panel.classList.add('active');
+  btn.classList.add('active');
+  btn.setAttribute('aria-selected', 'true');
+  // Re-trigger stagger
+  panel.classList.remove('visible');
+  void panel.offsetWidth;
+  panel.classList.add('visible');
+}
+
+/* ─── CONVOCATORIAS FILTER ─── */
+function filterConvs(filter, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    b.classList.remove('active');
+    b.setAttribute('aria-pressed', 'false');
+  });
+  btn.classList.add('active');
+  btn.setAttribute('aria-pressed', 'true');
+
+  const cards = document.querySelectorAll('.conv-card');
+  let visible = 0;
+  cards.forEach(card => {
+    const mode = card.dataset.mode || '';
+    const area = card.dataset.area || '';
+    const show = filter === 'all' || mode === filter || area === filter;
+    card.style.display = show ? '' : 'none';
+    if (show) visible++;
+  });
+  const empty = document.getElementById('convEmpty');
+  empty.classList.toggle('visible', visible === 0);
+}
+
+/* ─── HERO SEARCH ─── */
+function searchConvs() {
+  const q = document.getElementById('hero-search-input').value.toLowerCase().trim();
+  if (!q) { document.getElementById('convocatorias').scrollIntoView({ behavior:'smooth' }); return; }
+  document.getElementById('convocatorias').scrollIntoView({ behavior:'smooth' });
+  setTimeout(() => {
+    const cards = document.querySelectorAll('.conv-card');
+    let visible = 0;
+    cards.forEach(card => {
+      const text = card.textContent.toLowerCase();
+      const show = text.includes(q);
+      card.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    // Reset filters UI
+    document.querySelectorAll('.filter-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed','false'); });
+    document.querySelector('[data-filter="all"]').classList.add('active');
+    document.getElementById('convEmpty').classList.toggle('visible', visible === 0);
+  }, 600);
+}
+document.getElementById('hero-search-input').addEventListener('keydown', e => { if (e.key === 'Enter') searchConvs(); });
+
+/* ─── SCROLL REVEAL ─── */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 70);
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+/* ─── HERO CARD PROGRESS ─── */
+setTimeout(() => {
+  const card = document.getElementById('heroCard');
+  if (card) card.classList.add('loaded');
+}, 900);
+
+/* ─── COUNTER ANIMATION ─── */
+function animateValue(el, target, display) {
+  if (display) { // static display value, just fade in
+    el.style.opacity = '0'; el.style.transform = 'translateY(8px)';
+    el.style.transition = 'all .6s ease';
+    setTimeout(() => { el.style.opacity='1'; el.style.transform='none'; }, 100);
+    return;
+  }
+  const suffix = el.dataset.suffix || '';
+  const prefix = el.dataset.prefix || '';
+  const duration = 1800;
+  const start = performance.now();
+  function tick(now) {
+    const t = Math.min((now - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - t, 3);
+    const val = Math.floor(ease * target);
+    if (suffix === 'K') {
+      el.textContent = prefix + (val >= 1000 ? (val/1000).toFixed(1)+'K' : val);
+    } else {
+      el.textContent = prefix + val + suffix;
+    }
+    if (t < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+const statObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('[data-target]').forEach(el => {
+        const target = +el.dataset.target;
+        const display = el.dataset.display;
+        animateValue(el, target, display);
+      });
+      statObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.4 });
+
+document.querySelectorAll('.hero-stats, .impact-grid').forEach(el => statObserver.observe(el));
+
+/* ─── FORM VALIDATION ─── */
+function validateField(id, errId, fn) {
+  const el = document.getElementById(id);
+  const err = document.getElementById(errId);
+  const valid = fn(el.value.trim());
+  el.classList.toggle('error', !valid);
+  el.classList.toggle('success', valid);
+  err.classList.toggle('visible', !valid);
+  return valid;
+}
+
+function submitForm(btn) {
+  const v1 = validateField('f-nombre', 'err-nombre', v => v.length >= 2);
+  const v2 = validateField('f-email',  'err-email',  v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+  const v3 = validateField('f-tipo',   'err-tipo',   v => v !== '');
+  const v4 = validateField('f-mensaje','err-mensaje',v => v.length >= 10);
+
+  if (!v1 || !v2 || !v3 || !v4) return;
+
+  btn.disabled = true;
+  btn.textContent = 'Enviando...';
+
+  setTimeout(() => {
+    btn.textContent = '✅ ¡Mensaje enviado!';
+    btn.style.background = 'linear-gradient(135deg, #059669, #34D399)';
+    // Clear form
+    ['f-nombre','f-email','f-mensaje'].forEach(id => {
+      const el = document.getElementById(id);
+      el.value = ''; el.classList.remove('success','error');
+    });
+    document.getElementById('f-tipo').value = '';
+    document.getElementById('f-tipo').classList.remove('success','error');
+    setTimeout(() => {
+      btn.textContent = 'Enviar mensaje →';
+      btn.style.background = '';
+      btn.disabled = false;
+    }, 3500);
+  }, 1400);
+}
+
+// Live validation on blur
+['f-nombre','f-email','f-tipo','f-mensaje'].forEach(id => {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.addEventListener('blur', () => {
+    if (id === 'f-nombre') validateField('f-nombre','err-nombre', v => v.length >= 2);
+    if (id === 'f-email')  validateField('f-email','err-email',   v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+    if (id === 'f-tipo')   validateField('f-tipo','err-tipo',     v => v !== '');
+    if (id === 'f-mensaje')validateField('f-mensaje','err-mensaje',v => v.length >= 10);
+  });
+});
+
+/* ─── INIT FIRST TAB STAGGER ─── */
+document.getElementById('tab-talentos').classList.add('visible');
+</script>
+</body>
+</html>

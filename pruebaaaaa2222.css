@@ -1,0 +1,93 @@
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .hero-grid, .about-grid, .contact-grid { 
+    grid-template-columns: 1fr;  /* Una sola columna en tablets */
+  }
+  .hero-visual { 
+    display: none;  /* Oculta la tarjeta en móvil */
+  }
+  .footer-grid { 
+    grid-template-columns: 1fr 1fr;  /* 2 columnas en tablet */
+  }
+  .nav-links, .nav-cta .btn-outline { 
+    display: none;  /* Oculta menú desktop */
+  }
+  .hamburger { 
+    display: flex;  /* Muestra botón hamburguesa */
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-grid { 
+    grid-template-columns: 1fr;  /* 1 columna en móvil */
+  }
+  .services-tabs { 
+    flex-wrap: wrap;  /* Tabs en varias líneas */
+  }
+  .about-features { 
+    grid-template-columns: 1fr;  /* Features en 1 columna */
+  }
+  .footer-bottom { 
+    flex-direction: column;  /* Columna en móvil */
+    text-align: center;
+  }
+  .hero-stats { 
+    flex-direction: column;  /* Stats en columna */
+    gap: 16px;
+  }
+  .hero-actions { 
+    flex-direction: column;  /* Botones en columna */
+  }
+}
+
+.hero-bg-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("prueba")
+  background-size: cover;
+  background-position: center;
+  opacity: 0.3; /* ajusta la transparencia */
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  padding: 80px;
+}
+
+/* Esta capa controla la imagen sin afectar al texto */
+.hero-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('tu-foto-de-grupo.jpg');
+  background-size: cover;
+  background-position: center;
+  /* El truco: Usar un degradado para "aclarar" la foto sin tocar las letras */
+  mask-image: linear-gradient(to right, rgba(255,255,255,0.9) 30%, rgba(255,255,255,0.2) 100%);
+  -webkit-mask-image: linear-gradient(to right, rgba(255,255,255,0.9) 30%, rgba(255,255,255,0.2) 100%);
+  opacity: 0.4; /* Ahora la opacidad solo afecta a la imagen de fondo */
+  z-index: -1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1; /* Esto asegura que el texto esté por encima de la foto */
+  max-width: 600px;
+}
+
+h1 {
+  color: var(--text-dark); /* Usa el color profundo que definimos en el :root */
+  opacity: 1 !important;   /* Fuerza a que el texto sea 100% sólido */
+}
+
